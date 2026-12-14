@@ -1,0 +1,9 @@
+target/
+logs/
+*.log
+.idea/
+.vscode/
+*.iml
+.env
+.DS_Store
+__pycache__/

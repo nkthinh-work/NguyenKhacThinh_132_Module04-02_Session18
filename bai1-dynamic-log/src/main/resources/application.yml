@@ -1,0 +1,16 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: payment-service
+management:
+  server:
+    address: 127.0.0.1
+    port: 8181
+  endpoints:
+    web:
+      exposure:
+        include: health,info,loggers
+logging:
+  level:
+    com.storex.payment: INFO

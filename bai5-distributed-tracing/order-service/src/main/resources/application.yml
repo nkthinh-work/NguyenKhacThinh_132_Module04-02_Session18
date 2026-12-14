@@ -1,0 +1,14 @@
+server:
+  port: 8086
+spring:
+  application:
+    name: order-service
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+logging:
+  pattern:
+    level: "[order-service,%X{traceId:-},%X{spanId:-}] %5p"
+services:
+  user-url: ${USER_SERVICE_URL:http://localhost:8087}

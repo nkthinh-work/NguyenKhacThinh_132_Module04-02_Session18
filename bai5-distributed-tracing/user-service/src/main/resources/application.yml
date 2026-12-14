@@ -1,0 +1,12 @@
+server:
+  port: 8087
+spring:
+  application:
+    name: user-service
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+logging:
+  pattern:
+    level: "[user-service,%X{traceId:-},%X{spanId:-}] %5p"

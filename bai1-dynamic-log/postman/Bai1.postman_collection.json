@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "StoreX Bai 1 - Dynamic Log Level",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Payment before DEBUG",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/payments/P001"
+      }
+    },
+    {
+      "name": "2. Read current package log level",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8181/actuator/loggers/com.storex.payment"
+      }
+    },
+    {
+      "name": "3. Enable DEBUG",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8181/actuator/loggers/com.storex.payment",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"configuredLevel\": \"DEBUG\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "4. Payment after DEBUG",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/payments/P001"
+      }
+    },
+    {
+      "name": "5. Verify DEBUG",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8181/actuator/loggers/com.storex.payment"
+      }
+    },
+    {
+      "name": "6. Restore INFO",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8181/actuator/loggers/com.storex.payment",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"configuredLevel\": \"INFO\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

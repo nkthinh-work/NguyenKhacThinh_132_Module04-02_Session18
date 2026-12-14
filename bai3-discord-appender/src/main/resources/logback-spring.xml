@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <springProperty scope="context" name="webhook" source="discord.webhook-url" defaultValue=""/>
+    <appender name="DISCORD" class="com.storex.alert.DiscordAppender">
+        <webhookUrl>${webhook}</webhookUrl>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="DISCORD"/>
+    </root>
+</configuration>
